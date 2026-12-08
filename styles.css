@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 @font-face {
     font-family: "Nimbus Sans Extd";
     src: url("fonts/nimbus-sans-extd.otf") format("opentype");
@@ -9,35 +15,28 @@
 body {
     margin: 0;
     font-family: "Nimbus Sans Extd", Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 .contenedor {
     display: grid;
-    /*crea una cuadrilla doble*/
     gap: 16px;
-    /*sepacion entre filas*/
-    grid-template-columns: 1fr 1fr;
-    /* dos columnas iguales */
-    grid-template-rows: 1fr 1fr;
-    /*dos filas iguales*/
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     min-height: 100vh;
-    /*100% altura*/
     width: 100%;
 }
 
 .cuadrante {
-    flex: 1;
     display: flex;
     justify-content: center;
-    /*centra orizontal*/
     align-items: center;
-    /*centra vertical*/
     padding: 2rem;
-    /*no tocar borde*/
+    min-width: 0;
 }
 
+/* Cuadrantes principales */
 .j1 {
-    /* ocupa el 50% disponible*/
     background-color: #ffffff;
 }
 
@@ -48,15 +47,6 @@ body {
     margin: 0;
 }
 
-.j2 img {
-    width: 80%;
-    /* grande dentro del cuadro */
-    max-width: 450px;
-    /* tamaño máximo pantallas grandes */
-    margin: auto;
-    display: block;
-}
-
 .j2 {
     background-color: #91edb0;
 }
@@ -65,7 +55,6 @@ body {
     color: #4a4a4a;
     text-align: center;
     font-weight: bold;
-    /* negrita */
     font-size: 1.35rem;
     line-height: 1.4rem;
     margin: 0;
@@ -73,23 +62,12 @@ body {
 
 .j3 {
     background-color: #f64f70;
-    /* Rosado/coral de abajo a la izquierda */
-}
-
-.j3 img {
-    width: 80%;
-    /* grande dentro del cuadro */
-    max-width: 450px;
-    /* tamaño máximo pantallas grandes */
-    margin: auto;
-    display: block;
 }
 
 .j3 p {
     color: #ffffff;
     text-align: center;
     font-weight: bold;
-    /* negrita */
     font-size: 1.35rem;
     line-height: 1.4rem;
     margin: 0;
@@ -97,43 +75,44 @@ body {
 
 .j4 {
     background-color: #e6d825;
-    /* Amarillo de abajo a la derecha */
-}
-
-.j4 img {
-    width: 80%;
-    /* grande dentro del cuadro */
-    max-width: 450px;
-    /* tamaño máximo pantallas grandes */
-    margin: auto;
-    display: block;
 }
 
 .j4 p {
     color: #ffffff;
     text-align: center;
     font-weight: bold;
-    /* negrita */
     font-size: 1.35rem;
     line-height: 1.4rem;
     margin: 0;
 }
 
+.j2 img,
+.j3 img,
+.j4 img {
+    width: 80%;
+    max-width: 450px;
+    height: auto;
+    margin: auto;
+    display: block;
+}
+
+/* Título y texto introductorio */
 .titulo {
-    font-family: 'Nimbus Sans Extd', sans-serif;
+    font-family: "Nimbus Sans Extd", sans-serif;
     text-align: left;
     max-width: 420px;
     font-size: 2rem;
 }
 
 .titulo h1 {
-    font-family: 'Nimbus Sans Extd', sans-serif;
+    font-family: "Nimbus Sans Extd", sans-serif;
     color: #f06292;
-    font-size: 10rem;
+    font-size: clamp(3.5rem, 10vw, 10rem);
+    line-height: 0.95;
     margin: 0 0 12px 0;
 }
 
-
+/* Botones de gemas */
 .boton-joya {
     display: block;
     width: 100%;
@@ -164,48 +143,70 @@ body {
     border-radius: 12px;
 }
 
-/*estos son los css de la cosa que se abre cuando se le da click*/
+/* Ventana generadora de colores */
 #ventana-colores {
     width: 450px;
     max-width: 90vw;
-    box-sizing: border-box;
     padding: 20px;
     border: none;
     border-radius: 20px;
-    background: white;
+    background: #ffffff;
 }
 
 #ventana-colores::backdrop {
     background: rgb(0 0 0 / 50%);
 }
 
+.cuerpo-paleta {
+    display: flex;
+    gap: 0.75rem;
+}
+
 #paleta {
     display: grid;
     gap: 8px;
     margin-bottom: 16px;
+    flex: 1;
+    min-width: 0;
 }
 
 #paleta .color {
+    position: relative;
+    display: flex;
+    align-items: center;
     height: 65px;
     border-radius: 30px;
 }
 
-/*clases para los bonotes svg*/
-/* Estilos del boton */
+.info-color {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+#paleta .info-color {
+    margin-left: auto;
+    padding-right: 1rem;
+    text-align: right;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Botones de iconos SVG */
 .boton-icono {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 18px;
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: white;
+    color: #ffffff;
     cursor: pointer;
 }
 
-/* Tamaño de la imagen dentro del botón */
 .boton-icono img {
     display: block;
     width: 28px;
@@ -214,7 +215,6 @@ body {
     margin: 0;
     padding: 0;
     filter: brightness(0) invert(1);
-    /* Iconos blancos */
 }
 
 .boton-icono:hover {
@@ -226,8 +226,7 @@ body {
     outline-offset: 3px;
 }
 
-/*botones de acciones*/
-/* Coloca los tres botones en una fila */
+/* Botones de acciones del diálogo */
 .acciones-dialogo {
     display: flex;
     align-items: center;
@@ -236,21 +235,18 @@ body {
     margin-top: 16px;
 }
 
-/* Apariencia de cada botón */
 .boton-accion {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-
     font: inherit;
     font-size: 12px;
-
     padding: 8px;
     border: none;
     border-radius: 8px;
     background: #f06292;
-    color: white;
+    color: #ffffff;
     cursor: pointer;
 }
 
@@ -264,27 +260,21 @@ body {
 }
 
 .boton-accion:hover {
-    background: #555;
+    background: #555555;
 }
 
 .rango {
-    width: 250px;
+    width: 100%;
+    max-width: 250px;
 }
 
-/*toast*/
-.info-color {
-    display: flex;
-    flex-direction: column;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
+/* Toast de notificación */
 .toast {
     position: fixed;
     bottom: 1.5rem;
     right: 1.5rem;
     background: #18181b;
-    color: #fff;
+    color: #ffffff;
     padding: 0.75rem 1.1rem;
     border-radius: 8px;
     opacity: 0;
@@ -296,32 +286,13 @@ body {
     opacity: 1;
 }
 
-#paleta .color {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-#paleta .info-color {
-    margin-left: auto;
-    padding-right: 1rem;
-    text-align: right;
-    font-size: 0.65rem;
-    line-height: 1.2;
-    white-space: nowrap;
-}
-
-/*joyas guardadas*/
-.cuerpo-paleta {
-    display: flex;
-    gap: 0.75rem;
-}
-
+/* Joyas guardadas */
 #joyas {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     width: 70px;
+    flex-shrink: 0;
 }
 
 .joya {
