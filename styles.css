@@ -1,0 +1,363 @@
+@font-face {
+    font-family: "Nimbus Sans Extd";
+    src: url("fonts/nimbus-sans-extd.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    font-family: "Nimbus Sans Extd", Arial, sans-serif;
+}
+
+.contenedor {
+    display: grid;
+    /*crea una cuadrilla doble*/
+    gap: 16px;
+    /*sepacion entre filas*/
+    grid-template-columns: 1fr 1fr;
+    /* dos columnas iguales */
+    grid-template-rows: 1fr 1fr;
+    /*dos filas iguales*/
+    min-height: 100vh;
+    /*100% altura*/
+    width: 100%;
+}
+
+.cuadrante {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /*centra orizontal*/
+    align-items: center;
+    /*centra vertical*/
+    padding: 2rem;
+    /*no tocar borde*/
+}
+
+.j1 {
+    /* ocupa el 50% disponible*/
+    background-color: #ffffff;
+}
+
+.j1 p {
+    color: #4a4a4a;
+    font-size: 1.35rem;
+    line-height: 1.4rem;
+    margin: 0;
+}
+
+.j2 img {
+    width: 80%;
+    /* grande dentro del cuadro */
+    max-width: 450px;
+    /* tamaño máximo pantallas grandes */
+    margin: auto;
+    display: block;
+}
+
+.j2 {
+    background-color: #91edb0;
+}
+
+.j2 p {
+    color: #4a4a4a;
+    text-align: center;
+    font-weight: bold;
+    /* negrita */
+    font-size: 1.35rem;
+    line-height: 1.4rem;
+    margin: 0;
+}
+
+.j3 {
+    background-color: #f64f70;
+    /* Rosado/coral de abajo a la izquierda */
+}
+
+.j3 img {
+    width: 80%;
+    /* grande dentro del cuadro */
+    max-width: 450px;
+    /* tamaño máximo pantallas grandes */
+    margin: auto;
+    display: block;
+}
+
+.j3 p {
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    /* negrita */
+    font-size: 1.35rem;
+    line-height: 1.4rem;
+    margin: 0;
+}
+
+.j4 {
+    background-color: #e6d825;
+    /* Amarillo de abajo a la derecha */
+}
+
+.j4 img {
+    width: 80%;
+    /* grande dentro del cuadro */
+    max-width: 450px;
+    /* tamaño máximo pantallas grandes */
+    margin: auto;
+    display: block;
+}
+
+.j4 p {
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    /* negrita */
+    font-size: 1.35rem;
+    line-height: 1.4rem;
+    margin: 0;
+}
+
+.titulo {
+    font-family: 'Nimbus Sans Extd', sans-serif;
+    text-align: left;
+    max-width: 420px;
+    font-size: 2rem;
+}
+
+.titulo h1 {
+    font-family: 'Nimbus Sans Extd', sans-serif;
+    color: #f06292;
+    font-size: 10rem;
+    margin: 0 0 12px 0;
+}
+
+
+.boton-joya {
+    display: block;
+    width: 100%;
+    margin: 0 auto 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.boton-joya img {
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.boton-joya:hover img,
+.boton-joya:focus-visible img {
+    transform: translateY(-8px) rotate(2deg);
+}
+
+.boton-joya:active img {
+    transform: scale(0.96);
+}
+
+.boton-joya:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+/*estos son los css de la cosa que se abre cuando se le da click*/
+#ventana-colores {
+    width: 450px;
+    max-width: 90vw;
+    box-sizing: border-box;
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+}
+
+#ventana-colores::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+#paleta {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#paleta .color {
+    height: 65px;
+    border-radius: 30px;
+}
+
+/*clases para los bonotes svg*/
+/* Estilos del boton */
+.boton-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+/* Tamaño de la imagen dentro del botón */
+.boton-icono img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    filter: brightness(0) invert(1);
+    /* Iconos blancos */
+}
+
+.boton-icono:hover {
+    background: rgb(255 255 255 / 20%);
+}
+
+.boton-icono:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/*botones de acciones*/
+/* Coloca los tres botones en una fila */
+.acciones-dialogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+/* Apariencia de cada botón */
+.boton-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    font: inherit;
+    font-size: 12px;
+
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #f06292;
+    color: white;
+    cursor: pointer;
+}
+
+.boton-accion img {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    filter: brightness(0) invert(1);
+}
+
+.boton-accion:hover {
+    background: #555;
+}
+
+.rango {
+    width: 250px;
+}
+
+/*toast*/
+.info-color {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #18181b;
+    color: #fff;
+    padding: 0.75rem 1.1rem;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.toast.visible {
+    opacity: 1;
+}
+
+#paleta .color {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#paleta .info-color {
+    margin-left: auto;
+    padding-right: 1rem;
+    text-align: right;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/*joyas guardadas*/
+.cuerpo-paleta {
+    display: flex;
+    gap: 0.75rem;
+}
+
+#joyas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 70px;
+}
+
+.joya {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.joya img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.joya-colores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.joya-colores span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.joya-borrar {
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+
+.joya-usar {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
