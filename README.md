@@ -4,15 +4,15 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 
 - **Demo en vivo (GitHub Pages):** `[https://rogghtml.github.io/ProyectoM1_RoggerLongart-/]`
 
----
 
-## 1. Descripción del proyecto
+## 1. Descripción del proyecto:
+
 
 **Picktals** presenta una portada en cuadrícula 2x2 con efecto *glassmorphism* y una ventana modal (`<dialog>`) donde se generan paletas basadas en esquemas cromáticos en **HSL** y se visualizan junto a sus valores **HEX**, **RGB** y **HSL**. Permite bloquear tonos, regular el brillo general, copiar códigos con un clic, guardar hasta 3 paletas ("joyas") en `localStorage` y adaptarse a pantallas móviles.
 
----
 
-## 2. Funcionalidades
+## 2. Funcionalidades:
+
 
 - **Selección de tamaño de paleta (6, 8 y 10 colores):** Cada gema interactiva en la portada abre el generador con la cantidad de colores correspondiente.
 - **Generación aleatoria de esquemas cromáticos:** El gema de 6 colores crea paleta de colores con técnicas de Escala tonal / Tríada. La de 8 usa de Análogos + Acento escalonada complementario y la gema de 10 colores de Doble complementario / Tetráda. Cada color se puede controlar con variaciones de saturación y luminosidad.
@@ -23,9 +23,9 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 - **Guardado de joyas en `localStorage`:** Guarda hasta 3 paletas bajo la clave `picktals-joyas-v2`, con opciones para restaurarlas o borrarlas.
 - **Diseño responsive:** Pasa de cuadrícula 2x2 en escritorio a una sola columna en móvil (`max-width: 768px`).
 
----
 
-## 3. Demostraciones de funcionamiento
+## 3. Demostraciones de funcionamiento:
+
 
 ### Portada y cuadrícula 2x2
 ![Portada de Picktals](img/portada.png)
@@ -39,7 +39,9 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 ### Vista responsive en móvil (una columna)
 ![Vista de Picktals en dispositivo móvil](img/responsive.png)
 
-## 4. Tecnologías
+
+## 4. Tecnologías:
+
 
 - **HTML5:** Estructura del documento y ventana modal `<dialog>`.
 - **CSS3:** CSS Grid, Flexbox, `backdrop-filter`, animaciones (`@keyframes`) y *media queries*.
@@ -47,9 +49,8 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 - **Git y GitHub:** Control de versiones y repositorio remoto.
 - **GitHub Pages:** Despliegue web estático.
 
----
 
-## 5. Estructura del proyecto (DOM y semántica)
+## 5. Estructura del proyecto (DOM y semántica):
 
 ```text
 ProyectoM1_RoggerLongart/
@@ -59,6 +60,85 @@ ProyectoM1_RoggerLongart/
 ├── README.md           → documentación completa del proyecto
 ├── .gitignore          → archivos excluidos del control de versiones
 ├── fonts/              → tipografías del proyecto (Nimbus Sans Extd / Light)
-├── img/                → logo, gemas PNG y carpeta de evidencias
-│   └── recursos/       → capturas de funcionamiento y proceso con IA (1.png a 18.png)
+├── img/                → logo, gemas PNG y capturas del proyecto (1.png a 18.png)
 └── svg/                → íconos vectoriales de acciones (copiar, candado, generar, guardar)
+```
+
+
+## 6. ¿Cómo usar Picktals?:
+
+
+Ingresa a la aplicación desde GitHub Pages o desde tu servidor local.
+
+En la portada, pasa el cursor sobre los cuadrantes para leer su descripción y haz clic en la gema de 6, 8 o 10 colores.
+
+Mueve la barra superior de brillo para ajustar la luminosidad de la paleta.
+
+Usa los íconos de cada barra de color para bloquear un tono, regenerar un color individual o copiar su código HEX.
+
+Pulsa el botón de regenerar general para actualizar todos los colores no bloqueados.
+
+Haz clic en guardar para almacenar la paleta como joya (hasta 3), o haz clic sobre una joya guardada para restaurarla o en Borrar para eliminarla.
+
+
+## 7. Cómo ejecutar Picktals localmente:
+
+**1.- Clona el repositorio:**
+git clone [(https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)].git
+
+**2.- Entra a la carpeta del proyecto:**
+Inicia un servidor local (por ejemplo, con Live Server en VS Code o con Python):
+python3 -m http.server 5500
+
+**3 Abre http://localhost:5500 en tu navegador:**
+
+
+## 8 Despliegue:
+
+
+El proyecto se encuentra desplegado en GitHub Pages desde la rama principal y la carpeta raíz (/ (root)).
+
+Demo desplegada: [(https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)]
+
+
+
+**9. Decisiones técnicas:**
+
+
+Generación en HSL y conversión a HEX y RGB: Calcular los colores a partir de tono (h), saturación (s) y luminosidad (l) permite aplicar el ajuste de brillo de forma coherente y obtener los valores rgb(...) y #RRGGBB.
+
+Uso de <dialog>: Permite abrir y cerrar el generador con showModal() y close() de forma nativa.
+
+Visibilidad dinámica sobre 10 bloques .color: Alternar la visibilidad según cantidadActual (6, 8 o 10) mantiene la estructura estable y conserva los eventos de cada botón.
+
+Persistencia en localStorage (picktals-joyas-v2): Guarda hasta 3 joyas sin necesidad de backend.
+
+Principios de usabilidad, UX/UI: Picktals está pensado para facilitar la lectura y navegación de la aplicación, permitiendo generar paletas de colores basánsose en la empatía, minimalismo, legibilidad y principio eurísticos. Está configurado en modo responsivo, pasando de 2 columnas en escritorio a 1 columna en max-width: 768px
+
+
+**10. Accesibilidad:**
+
+
+Botones con aria-label descriptivos y :focus-visible visible en controles interactivos.
+
+#toast con role="status" y aria-live="polite" para anunciar notificaciones de estado.
+
+Adaptación del color del texto (#18181b o #ffffff) según la luminosidad y soporte para @media (prefers-reduced-motion: reduce).
+
+(Pendiente de mejora: agregar <label> explícito a #brillo y revisar contrastes en tonos intermedios.)
+
+
+**11. Uso de IA:**
+
+
+Durante el desarrollo y la documentación de Picktals se utilizó asistencia de IA como apoyo iterativo, revisando y probando cada cambio en el navegador antes de incorporarlo:
+
+Alineación del logo en portada: Ajuste de .logo-titulo con margin-left negativo para alinear visualmente la imagen con el texto sin afectar la animación pulsoCristal ni el escalado en :hover.
+
+Notificaciones toast: Revisión de selectores aria-label y conexión de mostrarToast(...) al copiar, bloquear, regenerar un color y regenerar toda la paleta, manteniendo el mismo comportamiento que al guardar.
+
+Paletas de 6, 8 y 10 colores y vista mobile: Incorporación de los botones de 8 y 10 colores, las 10 muestras en #paleta, el control de la cantidad activa al regenerar o guardar y la adaptación a una columna en max-width: 768px.
+
+Redacción de documentación: Organización de este README.md según los 13 puntos y la rúbrica.
+
+
