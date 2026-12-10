@@ -125,17 +125,32 @@ Durante el desarrollo y la documentación de Picktals se utilizó asistencia de 
 - **Paletas de 6, 8 y 10 colores y vista mobile:** Incorporación de los botones de 8 y 10 colores, las 10 muestras en `#paleta`, el control de la cantidad activa al regenerar o guardar y la adaptación a una columna en `max-width: 768px`.
 - **Redacción de documentación:** Organización de este `README.md` según los 13 puntos y la rúbrica.
 
+Adicional, se realizó un entrenamiento a la IA, en puntos estratégicos que permitieron potenciar la maquetación y localización de códigos antes, durante y después de la actividad. Ya que se trata del primer proyecto usando Visual Studio Code, HTML, CSS y JAVA en conjunto. A continuación se detallan algunos hitos importantes:
+
+### Generar punto de inicio, entrenando a la IA que los prompts, las indicaciones y usos son realizados por un estudiante principiante del Bootcamp de SoyHenry Full Stack Development:
+
 ![Gemini prompts:](img/1.png)
+
+### El proyecto está inspirado en las Turmalinas por lo que comenzamos a realizar la creación de imágenes en base a referencias:
 
 ![](img/2.png)
 
+### Esta parte aporta a las decisiones funcionales, ya que se tomó como inspiración los principios heurísticos en usabilidad y navegación del sitio. Tratando de descartar ideas muy complejas y reemplazándolas por soluciones más efectivas a la hora de ejecutar la ventana generadora de colores aleatorios en cada sección de color:
+
 ![](img/3.png)
+
+### Picktals usa un criterio lógico basado en técnicas de recolección de colores. Esto permite una coherencia visual al momento de generar nuevas paletas de colores. Esto por un lado facilita la navegación y permite a que los usuarios encuentren respuestas óptimas para usar en sus proyectos digitales:
 
 ![](img/4.png)
 
+### Seleccionando y depurando triadas de colores para cada gema:
+
 ![](img/5.png)
 
+
 ![](img/6.png)
+
+### Este proyecto tambien significa un primer uso de la plataforma GitHub, por lo que era neceserio crear un nuevo repositorio, crear token y hacer vinculaciones entre el código y la web con evidencias de versiones:
 
 ![](img/7.png)
 
@@ -151,6 +166,8 @@ Durante el desarrollo y la documentación de Picktals se utilizó asistencia de 
 
 ![](img/13.png)
 
+### Después de varias iteraciones y desarrollo de la actividad, el código cada vez iba tomando más líneas de códigos por lo que localizar cada estructura, tomaba mucho más tiempo. Es por eso que tomando como inspiración la estructura ordenada y limpia de los principios del HTML raíz, se procedió a limpiar líneas, ordenarlas, renombrar algunas que estaban difíciles de entender y agregar comentarios en donde fuese necesario:
+
 ![](img/14.png)
 
 ![](img/15.png)
@@ -161,6 +178,8 @@ Durante el desarrollo y la documentación de Picktals se utilizó asistencia de 
 
 ![](img/18.png)
 
+### Para este ejercicio decidí trabajar desactivando la opción de predicción automática, ya que era necesario comprender el uso de las etiquetas y ver dentro de Visual Studio ¿cómo funcionaba? ¿para qué podía usar cada código?. De esta forma no solamente me ayudó a memorizar algunas funciones esenciales sino que tambien me motivó a navegar en primera persona el uso de los botones y la interfaz de VSC.
+Ahora puedo entender mejor ¿cómo está estructurado un archivo entregable de VSC?, ¿cómo linkearlo con GitHub?, ¿cómo hacer mejoras dentro del código?, ¿cómo atreverme a darle forma a nuevos MVPs usando herramienta de la IA, principios de usabilidad y diseño de interfaces, y lógica de programación. 
 
 ---
 
