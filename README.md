@@ -2,7 +2,7 @@
 
 Aplicación web estática e interactiva. Se trata de un MVP pensado para **Colorfly Studio**, con el fin de acelerar y estandarizar las propuestas de paletas de colores. Picktals está inspirada en la turmalinas sandías. Estas piedras preciosas se originan en cavidades internas de rocas ígneas (como las pegmatitas), donde el magma se enfría lentamente en presencia de fluidos ricos en agua y minerales, permitiendo que los cristales crezcan con notable tamaño y claridad. Los antiguos egipcios creían que, al viajar desde el centro de la Tierra hasta la superficie, la piedra atravesaba un arcoíris y absorbía todos sus colores. Su composición química y la dinámica de los fluidos hidrotermales permiten que el cristal exprese distintos matices según su crecimiento y el ángulo desde el que se observe. Picktals acelera la exploración cromática para interfaces y productos digitales, entregando cada paleta como una joya en bruto a quienes aman recolectar sistemas de colores únicos.
 
-- **Demo en vivo (GitHub Pages):** `[PEGAR AQUÍ TU URL DE GITHUB PAGES]`
+- **Demo en vivo (GitHub Pages):** `[https://rogghtml.github.io/ProyectoM1_RoggerLongart-/]`
 
 ---
 
@@ -15,7 +15,7 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 ## 2. Funcionalidades
 
 - **Selección de tamaño de paleta (6, 8 y 10 colores):** Cada gema interactiva en la portada abre el generador con la cantidad de colores correspondiente.
-- **Generación aleatoria de esquemas cromáticos:** Genera paletas a partir de un tono base aleatorio (`0°–359°`) con variaciones de saturación y luminosidad.
+- **Generación aleatoria de esquemas cromáticos:** El gema de 6 colores crea paleta de colores con técnicas de Escala tonal / Tríada. La de 8 usa de Análogos + Acento escalonada complementario y la gema de 10 colores de Doble complementario / Tetráda. Cada color se puede controlar con variaciones de saturación y luminosidad.
 - **Visualización de formatos:** Cada muestra de color exhibe su código **HEX**, su valor **RGB** y su valor **HSL**, adaptando el color del texto según la luminosidad.
 - **Control de brillo:** Barra deslizante (`#brillo`) para ajustar la luminosidad de los colores visibles en tiempo real.
 - **Bloqueo y regeneración:** Permite bloquear/desbloquear colores individuales (`lock.svg` / `lock-open.svg`) para protegerlos al regenerar, regenerar un color puntual o regenerar toda la paleta activa.
