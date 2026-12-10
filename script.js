@@ -1,7 +1,10 @@
-const abrir = document.getElementById("abrir-colores");
+const abrir6 = document.getElementById("abrir-colores");
+const abrir8 = document.getElementById("abrir-colores-8");
+const abrir10 = document.getElementById("abrir-colores-10");
 const ventana = document.getElementById("ventana-colores");
 const cerrar = document.getElementById("cerrar-colores");
 const generar = document.getElementById("generar-colores");
+const paletaContenedor = document.getElementById("paleta");
 const colores = document.querySelectorAll("#paleta .color");
 
 const brillo = document.getElementById("brillo");
@@ -14,6 +17,7 @@ const contenedorJoyas = document.getElementById("joyas");
 const MAX_JOYAS = 3;
 const CLAVE = "picktals-joyas-v2";
 
+let cantidadActual = 6;
 let joyas = JSON.parse(localStorage.getItem(CLAVE)) || [];
 
 function guardarJoyas() {
@@ -24,6 +28,9 @@ function restaurarJoya(joya) {
   if (brillo) {
     brillo.value = 50; // Brillo neutro para ver los colores guardados
   }
+  cantidadActual = joya.length || 6;
+  actualizarVisibilidadColores(cantidadActual);
+
   colores.forEach(function (div, i) {
     if (!joya[i]) return;
     div.dataset.tono = joya[i].h;
@@ -31,7 +38,7 @@ function restaurarJoya(joya) {
     div.dataset.luz = joya[i].l;
     aplicarColor(div);
   });
-  mostrarToast("Paleta restaurada");
+  mostrarToast(`Paleta de ${cantidadActual} colores restaurada`);
 }
 
 function mostrarJoyas() {
@@ -50,9 +57,19 @@ function mostrarJoyas() {
       restaurarJoya(joya);
     });
 
+    const imagenesJoyas = [
+      { src: "img/gemaguardar1.png", clase: "" },
+      { src: "img/gemaguardar2.png", clase: "espejo-x" },
+      { src: "img/gemaguardar3.png", clase: "espejo-x" },
+    ];
+
+    const configJoya = imagenesJoyas[i] || imagenesJoyas[0];
     const img = document.createElement("img");
-    img.src = "img/JOYA.png";
+    img.src = configJoya.src;
     img.alt = "";
+    if (configJoya.clase) {
+      img.classList.add(configJoya.clase);
+    }
     usar.appendChild(img);
 
     const puntos = document.createElement("div");
@@ -86,7 +103,8 @@ if (guardar) {
       return;
     }
     const desfase = brillo ? Number(brillo.value) - 50 : 0;
-    const paleta = Array.from(colores).map(function (div) {
+    const coloresActivos = Array.from(colores).slice(0, cantidadActual);
+    const paleta = coloresActivos.map(function (div) {
       const lAjustada = Math.max(
         5,
         Math.min(95, Math.round(Number(div.dataset.luz) + desfase))
@@ -106,7 +124,17 @@ if (guardar) {
 
 mostrarJoyas();
 
-// Colorimetría: escala tonal + tríada controlada (6 colores)
+function actualizarVisibilidadColores(cantidad) {
+  colores.forEach(function (div, i) {
+    div.style.display = i < cantidad ? "" : "none";
+  });
+
+  if (paletaContenedor) {
+    paletaContenedor.classList.toggle("paleta-extendida", cantidad > 6);
+  }
+}
+
+// Colorimetría: escala tonal + tríada controlada (base 6, ampliable a 8 o 10)
 function crearEsquema(cantidad = 6) {
   const base = Math.floor(Math.random() * 360);
   const esquemaBase = [
@@ -134,10 +162,13 @@ function crearEsquema(cantidad = 6) {
   return resultado;
 }
 
-function generarColores(cantidad = colores.length) {
-  const esquema = crearEsquema(cantidad);
+function generarColores(cantidad = cantidadActual) {
+  cantidadActual = cantidad;
+  actualizarVisibilidadColores(cantidadActual);
+
+  const esquema = crearEsquema(cantidadActual);
   colores.forEach(function (div, i) {
-    if (!esquema[i]) return;
+    if (i >= cantidadActual || !esquema[i]) return;
     if (div.classList.contains("bloqueado")) return;
     div.dataset.tono = esquema[i].h;
     div.dataset.saturacion = esquema[i].s;
@@ -203,7 +234,7 @@ function mostrarToast(mensaje) {
 
 // Botón copiar de cada color
 colores.forEach(function (div) {
-  const botonCopiar = div.querySelector('[aria-label="copiar-color"]');
+  const botonCopiar = div.querySelector('[aria-label="Copiar color"]');
   if (!botonCopiar) return;
   botonCopiar.addEventListener("click", async function () {
     const hex = div.dataset.hex;
@@ -218,13 +249,15 @@ colores.forEach(function (div) {
 
 if (brillo) {
   brillo.addEventListener("input", function () {
-    colores.forEach(aplicarColor);
+    for (let i = 0; i < cantidadActual; i++) {
+      if (colores[i]) aplicarColor(colores[i]);
+    }
   });
 }
 
 // Candado: alterna bloqueado y cambia el icono
 colores.forEach(function (div) {
-  const botonCandado = div.querySelector('[aria-label="bloquear-color"]');
+  const botonCandado = div.querySelector('[aria-label="Bloquear color"]');
   if (!botonCandado) return;
   const icono = botonCandado.querySelector("img");
 
@@ -245,28 +278,47 @@ colores.forEach(function (div) {
 
 // Regenerar un color individual
 colores.forEach(function (div) {
-  const botonRegenerar = div.querySelector('[aria-label="regenerar-colores"]');
+  const botonRegenerar = div.querySelector('[aria-label="Regenerar color"]');
   if (!botonRegenerar) return;
   botonRegenerar.addEventListener("click", function () {
     if (div.classList.contains("bloqueado")) {
-      mostrarToast("Color bloqueado");
+      mostrarToast(`Color ${div.dataset.hex} bloqueado`);
       return;
     }
     div.dataset.tono = Math.floor(Math.random() * 360);
     aplicarColor(div);
+    mostrarToast(`Color regenerado: ${div.dataset.hex}`);
   });
 });
 
-if (abrir && ventana) {
-  abrir.addEventListener("click", function () {
-    generarColores(6);
-    ventana.showModal();
+function abrirModalConCantidad(cantidad) {
+  if (!ventana) return;
+  generarColores(cantidad);
+  ventana.showModal();
+}
+
+if (abrir6) {
+  abrir6.addEventListener("click", function () {
+    abrirModalConCantidad(6);
+  });
+}
+
+if (abrir8) {
+  abrir8.addEventListener("click", function () {
+    abrirModalConCantidad(8);
+  });
+}
+
+if (abrir10) {
+  abrir10.addEventListener("click", function () {
+    abrirModalConCantidad(10);
   });
 }
 
 if (generar) {
   generar.addEventListener("click", function () {
-    generarColores(colores.length);
+    generarColores(cantidadActual);
+    mostrarToast("Paleta regenerada");
   });
 }
 

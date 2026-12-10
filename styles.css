@@ -1,9 +1,15 @@
+/* =========================================
+1. BASE, TIPOGRAFÍAS Y FONDO GENERAL
+   ========================================= */
+
+/* Hace que padding y border entren dentro del width/height calculado */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
+/* Tipografía principal del título */
 @font-face {
     font-family: "Nimbus Sans Extd";
     src: url("fonts/nimbus-sans-extd.otf") format("opentype");
@@ -12,107 +18,179 @@
     font-display: swap;
 }
 
+/* Tipografía Light para subtítulo y textos descriptivos de los cuadrantes */
+@font-face {
+    font-family: "Nimbus Sans Light";
+    src: url("fonts/Nimbus Sans Extd D W01 Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Estilos base de la página y prevención de scroll horizontal */
 body {
     margin: 0;
     font-family: "Nimbus Sans Extd", Arial, sans-serif;
     overflow-x: hidden;
+    /* Gradiente continuo de fondo: lila arriba, durazno al centro y lila pastel abajo */
+    background: linear-gradient(180deg, #f0d5fb 0%, #ffe5df 48%, #ebd8f5 100%);
+    background-attachment: fixed;
 }
 
+
+/* =========================================
+2. PORTADA: CUADRÍCULA 2x2 Y CUADRANTES
+   ========================================= */
+
+/* Cuadrícula principal de 2x2: gap: 0 elimina la separación en cruz entre cuadrantes */
 .contenedor {
     display: grid;
-    gap: 16px;
+    gap: 0;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
     min-height: 100vh;
     width: 100%;
 }
 
+/* Base común de cada cuadrante */
 .cuadrante {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 2rem;
     min-width: 0;
-}
-
-/* Cuadrantes principales */
-.j1 {
-    background-color: #ffffff;
-}
-
-.j1 p {
-    color: #4a4a4a;
-    font-size: 1.35rem;
-    line-height: 1.4rem;
     margin: 0;
 }
 
-.j2 {
-    background-color: #91edb0;
-}
-
-.j2 p {
-    color: #4a4a4a;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1.35rem;
-    line-height: 1.4rem;
-    margin: 0;
-}
-
-.j3 {
-    background-color: #f64f70;
-}
-
-.j3 p {
-    color: #ffffff;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1.35rem;
-    line-height: 1.4rem;
-    margin: 0;
-}
-
+/* Fondo translúcido suave en los 4 cuadrantes */
+.j1,
+.j2,
+.j3,
 .j4 {
-    background-color: #e6d825;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(100px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.25s ease;
 }
 
+/* Al pasar el mouse (hover): la tarjeta se ilumina suavemente sin borde extra */
+.j1:hover,
+.j2:hover,
+.j3:hover,
+.j4:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Textos descriptivos de los 4 cuadrantes: ocultos/suaves en reposo y revelados al hacer hover en su cuadrante */
+.j1 p,
+.j2 p,
+.j3 p,
 .j4 p {
-    color: #ffffff;
-    text-align: center;
-    font-weight: bold;
+    font-family: "Nimbus Sans Light", Arial, sans-serif;
+    font-weight: 300;
     font-size: 1.35rem;
     line-height: 1.4rem;
+    color: #2e2e2e;
+    text-align: center;
     margin: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.j2 img,
-.j3 img,
-.j4 img {
+/* Se activa el texto cuando el mouse entra en el cuadrante correspondiente */
+.j1:hover p,
+.j2:hover p,
+.j3:hover p,
+.j4:hover p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtítulo del primer cuadrante alineado a la izquierda */
+.j1 p {
+    text-align: left;
+}
+
+
+/* =========================================
+   PORTADA: TÍTULO LOGO (TURMALINA SANDÍA)
+   ========================================= */
+
+.titulo {
+    text-align: left;
+    max-width: 440px;
+    width: 100%;
+}
+
+.titulo h1 {
+    margin: 0 0 16px 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Estilos para el logo PNG de Picktals */
+.logo-titulo {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin-left: -8px;
+    object-fit: contain;
+    /* Efecto de respiro suave (destello/brillo de cristal) */
+    animation: pulsoCristal 7s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+/* Al pasar el mouse por el cuadrante j1, el logo tiene una leve vibración de luz */
+.j1:hover .logo-titulo {
+    transform: scale(1.02);
+}
+
+/* Animación sutil de luminosidad para la turmalina */
+@keyframes pulsoCristal {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 2px 4px rgba(240, 98, 146, 0.15));
+    }
+    50% {
+        filter: brightness(1.06) drop-shadow(0 4px 12px rgba(240, 98, 146, 0.35)) drop-shadow(0 0 8px rgba(129, 199, 132, 0.2));
+    }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .logo-titulo {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   PORTADA: GEMAS DE LOS CUADRANTES
+   ========================================= */
+
+/* Imágenes de gemas dentro de j2, j3 y j4 */
+.j2 img {
     width: 80%;
-    max-width: 450px;
+    max-width: 210px;
     height: auto;
     margin: auto;
     display: block;
 }
 
-/* Título y texto introductorio */
-.titulo {
-    font-family: "Nimbus Sans Extd", sans-serif;
-    text-align: left;
-    max-width: 420px;
-    font-size: 2rem;
+.j3 img,
+.j4 img {
+    width: 80%;
+    max-width: 350px;
+    height: auto;
+    margin: auto;
+    display: block;
 }
 
-.titulo h1 {
-    font-family: "Nimbus Sans Extd", sans-serif;
-    color: #f06292;
-    font-size: clamp(3.5rem, 10vw, 10rem);
-    line-height: 0.95;
-    margin: 0 0 12px 0;
-}
-
-/* Botones de gemas */
+/* Botones de gemas de la portada */
 .boton-joya {
     display: block;
     width: 100%;
@@ -143,33 +221,89 @@ body {
     border-radius: 12px;
 }
 
-/* Ventana generadora de colores */
+
+/* =========================================
+3. VENTANA MODAL Y GENERADOR DE COLORES
+   ========================================= */
+
+/* Contenedor <dialog>: transparente para dejar flotar la X afuera */
 #ventana-colores {
-    width: 450px;
-    max-width: 90vw;
-    padding: 20px;
+    position: relative;
+    width: 520px;
+    max-width: 92vw;
+    padding: 2.5rem 0 0 0;
     border: none;
-    border-radius: 20px;
-    background: #ffffff;
+    background: transparent;
+    overflow: visible;
 }
 
+/* Fondo oscuro detrás del modal */
 #ventana-colores::backdrop {
-    background: rgb(0 0 0 / 50%);
+    background: rgb(0 0 0 / 55%);
 }
 
+/* Botón cerrar (X) arriba a la derecha por fuera de la tarjeta blanca */
+.boton-cerrar-modal {
+    position: absolute;
+    top: 0;
+    right: 0.25rem;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+}
+
+.boton-cerrar-modal:hover {
+    opacity: 0.8;
+}
+
+.boton-cerrar-modal:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Tarjeta blanca principal del modal */
+.tarjeta-modal {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 20px;
+}
+
+/* Dos columnas dentro de la tarjeta: izquierda (brillo + barras) / derecha (íconos + joyas) */
 .cuerpo-paleta {
     display: flex;
-    gap: 0.75rem;
+    gap: 12px;
 }
 
+/* Columna izquierda: ocupa el ancho disponible */
+.columna-paleta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Barra de brillo */
+.rango {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Contenedor de las barras de color */
 #paleta {
     display: grid;
     gap: 8px;
-    margin-bottom: 16px;
-    flex: 1;
-    min-width: 0;
 }
 
+/* Cada barra individual de color */
 #paleta .color {
     position: relative;
     display: flex;
@@ -178,6 +312,26 @@ body {
     border-radius: 30px;
 }
 
+/* Ajuste compacto cuando se muestran 8 o 10 colores */
+#paleta.paleta-extendida {
+    gap: 6px;
+}
+
+#paleta.paleta-extendida .color {
+    height: 46px;
+    border-radius: 22px;
+}
+
+#paleta.paleta-extendida .boton-icono {
+    padding: 10px 12px;
+}
+
+#paleta.paleta-extendida .boton-icono img {
+    width: 22px;
+    height: 22px;
+}
+
+/* Textos HEX, RGB y HSL dentro de cada barra */
 .info-color {
     display: flex;
     flex-direction: column;
@@ -194,7 +348,7 @@ body {
     white-space: nowrap;
 }
 
-/* Botones de iconos SVG */
+/* Botones de iconos pequeños dentro de cada barra de color */
 .boton-icono {
     display: inline-flex;
     align-items: center;
@@ -226,75 +380,69 @@ body {
     outline-offset: 3px;
 }
 
-/* Botones de acciones del diálogo */
-.acciones-dialogo {
+/* Columna derecha: íconos arriba y joyas justificadas abajo */
+.columna-lateral {
+    width: 76px;
+    flex-shrink: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 16px;
 }
 
-.boton-accion {
+/* Contenedor de los dos íconos superiores (regenerar arriba, guardar debajo) */
+.acciones-superiores {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botones de herramienta (íconos SVG de regenerar y guardar) */
+.boton-herramienta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    font: inherit;
-    font-size: 12px;
-    padding: 8px;
+    width: 48px;
+    height: 48px;
+    padding: 4px;
     border: none;
-    border-radius: 8px;
-    background: #f06292;
-    color: #ffffff;
+    border-radius: 10px;
+    background: transparent;
     cursor: pointer;
 }
 
-.boton-accion img {
+.boton-herramienta img {
     display: block;
-    width: 12px;
-    height: 12px;
-    margin: 0;
-    padding: 0;
-    filter: brightness(0) invert(1);
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
 }
 
-.boton-accion:hover {
-    background: #555555;
+.boton-herramienta:hover {
+    background: rgb(0 0 0 / 6%);
 }
 
-.rango {
-    width: 100%;
-    max-width: 250px;
+.boton-herramienta:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 2px;
 }
 
-/* Toast de notificación */
-.toast {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    background: #18181b;
-    color: #ffffff;
-    padding: 0.75rem 1.1rem;
-    border-radius: 8px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
 
-.toast.visible {
-    opacity: 1;
-}
+/* =========================================
+4. JOYAS GUARDADAS Y NOTIFICACIÓN
+   ========================================= */
 
-/* Joyas guardadas */
+/* Contenedor de joyas guardadas: margin-top: auto las empuja hacia abajo */
 #joyas {
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    width: 70px;
-    flex-shrink: 0;
+    width: 100%;
+    align-items: center;
 }
 
+/* Tarjeta individual de cada joya guardada */
 .joya {
     position: relative;
     display: flex;
@@ -309,6 +457,12 @@ body {
     object-fit: contain;
 }
 
+/* Aplica efecto espejo horizontal solo a las imágenes con esta clase */
+.joya img.espejo-x {
+    transform: scaleX(-1);
+}
+
+/* Miniaturas de colores debajo de cada gema */
 .joya-colores {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -331,4 +485,72 @@ body {
     border: none;
     padding: 0;
     cursor: pointer;
+}
+
+/* Notificación flotante (toast) */
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #18181b;
+    color: #ffffff;
+    padding: 0.75rem 1.1rem;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.toast.visible {
+    opacity: 1;
+}
+
+
+/* =========================================
+5. RESPONSIVE MOBILE (UNA COLUMNA)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Apila los 4 cuadrantes uno debajo del otro en una sola columna */
+    .contenedor {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        min-height: auto;
+    }
+
+    .cuadrante {
+        min-height: 55vh;
+        padding: 2rem 1.25rem;
+    }
+
+    .logo-titulo {
+        margin-left: 0;
+        max-width: 300px;
+    }
+
+    .j2 img,
+    .j3 img,
+    .j4 img {
+        max-width: 220px;
+    }
+
+    .j1 p,
+    .j2 p,
+    .j3 p,
+    .j4 p {
+        font-size: 1.1rem;
+        line-height: 1.35rem;
+    }
+
+    .tarjeta-modal {
+        padding: 14px;
+    }
+
+    .cuerpo-paleta {
+        gap: 8px;
+    }
+
+    .columna-lateral {
+        width: 60px;
+    }
 }

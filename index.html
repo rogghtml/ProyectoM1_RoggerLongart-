@@ -1,16 +1,34 @@
 <!doctype html>
+<!-- Indica al navegador que este documento usa el estándar moderno HTML5 -->
 <html lang="es">
+  <!-- Raíz del documento; lang="es" indica que el idioma principal es español -->
   <head>
+    <!-- Configuración técnica y enlaces externos (no se ve directo en pantalla) -->
     <meta charset="UTF-8" />
+    <!-- Soporta tildes, eñes y caracteres especiales -->
     <link rel="stylesheet" href="styles.css" />
+    <!-- Conecta la hoja de estilos CSS -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Adapta la escala inicial en móviles y pantallas distintas -->
     <title>Picktals</title>
+    <!-- Título que aparece en la pestaña del navegador -->
   </head>
   <body>
+    <!-- Contenido visible de la página -->
+
+    <!-- Cuadrícula principal con los 4 cuadrantes de la portada -->
     <div class="contenedor">
+      <!-- Cuadrante 1: título y descripción introductoria -->
       <div class="cuadrante j1">
         <div class="titulo">
-          <h1>Picktals</h1>
+          <h1>
+            <img
+              src="img/PICKTALS_H1.png"
+              alt="Picktals"
+              class="logo-titulo"
+            />
+          </h1>
+          <!-- Breve explicación de cómo funciona la herramienta -->
           <p>
             Elige una cantidad de colores,<br />
             explora paletas en HSL o HEX<br />
@@ -20,10 +38,16 @@
         </div>
       </div>
 
+      <!-- Cuadrante 2: acceso a la generación de 6 colores -->
       <div class="cuadrante j2">
         <div>
-          <!-- Gema 6 colores -->
-          <button type="button" class="boton-joya button6" id="abrir-colores">
+          <!-- Gema 6 colores: botón que abre el diálogo de 6 tonos -->
+          <button
+            type="button"
+            class="boton-joya button6"
+            id="abrir-colores"
+            aria-label="Generar paleta de 6 colores"
+          >
             <img
               src="img/6colores.png"
               class="colores-6"
@@ -38,10 +62,16 @@
         </div>
       </div>
 
+      <!-- Cuadrante 3: acceso a la generación de 8 colores -->
       <div class="cuadrante j3">
         <div>
-          <!-- Gema 8 colores -->
-          <button type="button" class="boton-joya">
+          <!-- Gema 8 colores: botón que abre el diálogo de 8 tonos -->
+          <button
+            type="button"
+            class="boton-joya button8"
+            id="abrir-colores-8"
+            aria-label="Generar paleta de 8 colores"
+          >
             <img
               src="img/8colores.png"
               class="colores-6"
@@ -56,10 +86,16 @@
         </div>
       </div>
 
+      <!-- Cuadrante 4: acceso a la generación de 10 colores -->
       <div class="cuadrante j4">
         <div>
-          <!-- Gema 10 colores -->
-          <button type="button" class="boton-joya">
+          <!-- Gema 10 colores: botón que abre el diálogo de 10 tonos -->
+          <button
+            type="button"
+            class="boton-joya button10"
+            id="abrir-colores-10"
+            aria-label="Generar paleta de 10 colores"
+          >
             <img
               src="img/10colores.png"
               class="colores-6"
@@ -75,104 +111,195 @@
       </div>
     </div>
 
-    <dialog id="ventana-colores" aria-label="Paleta de seis colores">
-      <input
-        type="range"
-        id="brillo"
-        min="10"
-        max="90"
-        value="50"
-        class="rango"
-      />
-      <div class="cuerpo-paleta">
-        <div id="paleta">
-          <!-- prettier-ignore -->
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
+    <!-- Ventana modal (<dialog>) donde se generan y administran las paletas -->
+    <dialog id="ventana-colores" aria-label="Paleta de colores">
+      <!-- Botón cerrar (X) en la esquina superior derecha fuera de la tarjeta -->
+      <button
+        type="button"
+        id="cerrar-colores"
+        class="boton-cerrar-modal"
+        aria-label="Cerrar ventana"
+      >
+        ✕
+      </button>
+
+      <!-- Tarjeta blanca principal del modal -->
+      <div class="tarjeta-modal">
+        <!-- Contenedor de dos columnas: izquierda (brillo + barras) / derecha (íconos + joyas) -->
+        <div class="cuerpo-paleta">
+          <!-- Columna izquierda: barra de brillo arriba y muestras de color debajo -->
+          <div class="columna-paleta">
+            <!-- Barra brillo: ajusta la luminosidad de los colores (valor inicial 50) -->
+            <input
+              type="range"
+              id="brillo"
+              min="10"
+              max="90"
+              value="50"
+              class="rango"
+            />
+
+            <!-- Contenedor de las 10 barras/muestras de color controladas por JavaScript -->
+            <div id="paleta">
+              <!-- Muestra de color 1 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 2 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 3 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 4 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 5 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 6 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 7 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 8 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 9 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+              <!-- Muestra de color 10 -->
+              <div class="color">
+                <button type="button" class="boton-icono" aria-label="Bloquear color">
+                  <img src="svg/lock-open.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Regenerar color">
+                  <img src="svg/refresh.svg" alt="" />
+                </button>
+                <button type="button" class="boton-icono" aria-label="Copiar color">
+                  <img src="svg/copy.svg" alt="" />
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
-          </div>
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
-          </div>
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
-          </div>
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
-          </div>
-          <div class="color">
-            <button type="button" class="boton-icono" aria-label="bloquear-color">
-              <img src="svg/lock-open.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="regenerar-colores">
-              <img src="svg/refresh.svg" alt="" />
-            </button>
-            <button type="button" class="boton-icono" aria-label="copiar-color">
-              <img src="svg/copy.svg" alt="" />
-            </button>
+
+          <!-- Columna derecha: acciones de ícono arriba y joyas guardadas justificadas abajo -->
+          <div class="columna-lateral">
+            <!-- Íconos superiores: primero regenerar toda la paleta, debajo guardar joya -->
+            <div class="acciones-superiores">
+              <!-- Botón regenerar paleta (ícono en formato SVG) -->
+              <button
+                type="button"
+                id="generar-colores"
+                class="boton-herramienta"
+                aria-label="Regenerar colores"
+              >
+                <img src="svg/ICONOS_PICKTALS_GENERAR.svg" alt="Regenerar colores" />
+              </button>
+
+              <!-- Botón guardar joya (ícono en formato SVG) -->
+              <button
+                type="button"
+                id="guardar-colores"
+                class="boton-herramienta"
+                aria-label="Guardar joya"
+              >
+                <img src="svg/ICONOS_PICKTALS_GUARDAR.svg" alt="Guardar joya" />
+              </button>
+            </div>
+
+            <!-- Contenedor donde JavaScript renderiza las hasta 3 joyas guardadas -->
+            <div id="joyas" aria-label="Joyas guardadas"></div>
           </div>
         </div>
-        <div id="joyas" aria-label="Joyas guardadas"></div>
       </div>
 
-      <div class="acciones-dialogo">
-        <button type="button" id="generar-colores" class="boton-accion">
-          Regenerar <img src="svg/refresh.svg" alt="" />
-        </button>
-
-        <button type="button" id="guardar-colores" class="boton-accion">
-          Guardar <img src="svg/bookmark-down.svg" alt="" />
-        </button>
-
-        <button type="button" id="cerrar-colores" class="boton-accion">
-          Cerrar <img src="svg/close.svg" alt="" />
-        </button>
-      </div>
+      <!-- Mensaje flotante (toast) para avisos como "Copiado" o "Joya guardada" -->
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </dialog>
 
+    <!-- Enlace al archivo JavaScript (al final del body para que cargue tras el HTML) -->
     <script src="script.js"></script>
   </body>
 </html>
