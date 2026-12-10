@@ -1,31 +1,31 @@
 # Picktals
 
-Aplicación web estática e interactiva. Se trata de un MVP pensado para **Colorfly Studio**, con el fin de acelerar y estandarizar las propuestas de paletas de colores. Picktals está inspirada en la turmalinas sandías. Estas piedras preciosas se originan en cavidades internas de rocas ígneas (como las pegmatitas), donde el magma se enfría lentamente en presencia de fluidos ricos en agua y minerales, permitiendo que los cristales crezcan con notable tamaño y claridad. Los antiguos egipcios creían que, al viajar desde el centro de la Tierra hasta la superficie, la piedra atravesaba un arcoíris y absorbía todos sus colores. Su composición química y la dinámica de los fluidos hidrotermales permiten que el cristal exprese distintos matices según su crecimiento y el ángulo desde el que se observe. Picktals acelera la exploración cromática para interfaces y productos digitales, entregando cada paleta como una joya en bruto a quienes aman recolectar sistemas de colores únicos.
+Aplicación web estática e interactiva. Se trata de un MVP pensado para **Colorfly Studio**, con el fin de acelerar y estandarizar las propuestas de paletas de colores. **Picktals** está inspirada en las turmalinas sandía: estas piedras preciosas se originan en cavidades internas de rocas ígneas (como las pegmatitas), donde el magma se enfría lentamente en presencia de fluidos ricos en agua y minerales, permitiendo que los cristales crezcan con notable tamaño y claridad. Los antiguos egipcios creían que, al viajar desde el centro de la Tierra hasta la superficie, la piedra atravesaba un arcoíris y absorbía todos sus colores. Su composición química y la dinámica de los fluidos hidrotermales permiten que el cristal exprese distintos matices según su crecimiento y el ángulo desde el que se observe. Picktals acelera la exploración cromática para interfaces y productos digitales, entregando cada paleta como una joya en bruto a quienes aman recolectar sistemas de colores únicos.
 
-- **Demo en vivo (GitHub Pages):** `[https://rogghtml.github.io/ProyectoM1_RoggerLongart-/]`
+- **Demo en vivo (GitHub Pages):** [https://rogghtml.github.io/ProyectoM1_RoggerLongart-/](https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)
 
+---
 
-## 1. Descripción del proyecto:
-
+## 💎 1. Descripción del proyecto
 
 **Picktals** presenta una portada en cuadrícula 2x2 con efecto *glassmorphism* y una ventana modal (`<dialog>`) donde se generan paletas basadas en esquemas cromáticos en **HSL** y se visualizan junto a sus valores **HEX**, **RGB** y **HSL**. Permite bloquear tonos, regular el brillo general, copiar códigos con un clic, guardar hasta 3 paletas ("joyas") en `localStorage` y adaptarse a pantallas móviles.
 
+---
 
-## 2. Funcionalidades:
-
+## ⚙️ 2. Funcionalidades
 
 - **Selección de tamaño de paleta (6, 8 y 10 colores):** Cada gema interactiva en la portada abre el generador con la cantidad de colores correspondiente.
-- **Generación aleatoria de esquemas cromáticos:** El gema de 6 colores crea paleta de colores con técnicas de Escala tonal / Tríada. La de 8 usa de Análogos + Acento escalonada complementario y la gema de 10 colores de Doble complementario / Tetráda. Cada color se puede controlar con variaciones de saturación y luminosidad.
+- **Generación aleatoria de esquemas cromáticos:** La gema de **6 colores** crea paletas con técnicas de escala tonal / tríada; la de **8 colores** usa análogos + acento complementario escalonado; y la de **10 colores** trabaja con doble complementario / tétrada. Cada color se ajusta mediante variaciones de saturación y luminosidad.
 - **Visualización de formatos:** Cada muestra de color exhibe su código **HEX**, su valor **RGB** y su valor **HSL**, adaptando el color del texto según la luminosidad.
 - **Control de brillo:** Barra deslizante (`#brillo`) para ajustar la luminosidad de los colores visibles en tiempo real.
-- **Bloqueo y regeneración:** Permite bloquear/desbloquear colores individuales (`lock.svg` / `lock-open.svg`) para protegerlos al regenerar, regenerar un color puntual o regenerar toda la paleta activa.
+- **Bloqueo y regeneración:** Permite bloquear o desbloquear colores individuales (`lock.svg` / `lock-open.svg`) para protegerlos al regenerar, regenerar un color puntual o regenerar toda la paleta activa.
 - **Copia al portapapeles y `toast`:** Copia el código HEX al hacer clic en copiar y muestra avisos flotantes (`#toast`) en cada acción.
 - **Guardado de joyas en `localStorage`:** Guarda hasta 3 paletas bajo la clave `picktals-joyas-v2`, con opciones para restaurarlas o borrarlas.
 - **Diseño responsive:** Pasa de cuadrícula 2x2 en escritorio a una sola columna en móvil (`max-width: 768px`).
 
+---
 
-## 3. Demostraciones de funcionamiento:
-
+## 🖥️ 3. Demostraciones de funcionamiento
 
 ### Portada y cuadrícula 2x2
 ![Portada de Picktals](img/portada.png)
@@ -39,9 +39,9 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 ### Vista responsive en móvil (una columna)
 ![Vista de Picktals en dispositivo móvil](img/responsive.png)
 
+---
 
-## 4. Tecnologías:
-
+## 🛠️ 4. Tecnologías
 
 - **HTML5:** Estructura del documento y ventana modal `<dialog>`.
 - **CSS3:** CSS Grid, Flexbox, `backdrop-filter`, animaciones (`@keyframes`) y *media queries*.
@@ -49,8 +49,9 @@ Aplicación web estática e interactiva. Se trata de un MVP pensado para **Color
 - **Git y GitHub:** Control de versiones y repositorio remoto.
 - **GitHub Pages:** Despliegue web estático.
 
+---
 
-## 5. Estructura del proyecto (DOM y semántica):
+## 📂 5. Estructura del proyecto (DOM y semántica)
 
 ```text
 ProyectoM1_RoggerLongart/
@@ -64,81 +65,80 @@ ProyectoM1_RoggerLongart/
 └── svg/                → íconos vectoriales de acciones (copiar, candado, generar, guardar)
 ```
 
+## 🎯 6. ¿Cómo usar Picktals?
 
-## 6. ¿Cómo usar Picktals?:
-
-
-Ingresa a la aplicación desde GitHub Pages o desde tu servidor local.
-
-En la portada, pasa el cursor sobre los cuadrantes para leer su descripción y haz clic en la gema de 6, 8 o 10 colores.
-
-Mueve la barra superior de brillo para ajustar la luminosidad de la paleta.
-
-Usa los íconos de cada barra de color para bloquear un tono, regenerar un color individual o copiar su código HEX.
-
-Pulsa el botón de regenerar general para actualizar todos los colores no bloqueados.
-
-Haz clic en guardar para almacenar la paleta como joya (hasta 3), o haz clic sobre una joya guardada para restaurarla o en Borrar para eliminarla.
+1. Ingresa a la aplicación desde GitHub Pages o desde tu servidor local.
+2. En la portada, pasa el cursor sobre los cuadrantes para leer su descripción y haz clic en la gema de 6, 8 o 10 colores.
+3. Mueve la barra superior de brillo (`#brillo`) para ajustar la luminosidad de la paleta.
+4. Usa los íconos de cada barra de color para bloquear un tono, regenerar un color individual o copiar su código HEX.
+5. Pulsa el botón de regenerar general para actualizar todos los colores no bloqueados.
+6. Haz clic en guardar para almacenar la paleta como joya (hasta 3), o haz clic sobre una joya guardada para restaurarla o en **Borrar** para eliminarla.
 
 
-## 7. Cómo ejecutar Picktals localmente:
+## 💻 7. Cómo ejecutar Picktals localmente
 
-**1.- Clona el repositorio:**
-git clone [(https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)].git
+1. Clona el repositorio:
 
-**2.- Entra a la carpeta del proyecto:**
-Inicia un servidor local (por ejemplo, con Live Server en VS Code o con Python):
+```bash
+git clone [https://github.com/rogghtml/ProyectoM1_RoggerLongart-.git](https://github.com/rogghtml/ProyectoM1_RoggerLongart-.git)
+```
+
+2. Entra a la carpeta del proyecto e inicia un servidor local (por ejemplo, con Live Server en VS Code o con Python):
+cd ProyectoM1_RoggerLongart-
 python3 -m http.server 5500
 
-**3 Abre http://localhost:5500 en tu navegador:**
+3. Abre http://localhost:5500 en tu navegador.
 
+## 🚀 8. Despliegue
 
-## 8 Despliegue:
+El proyecto se encuentra desplegado en GitHub Pages desde la rama principal y la carpeta raíz (`/ (root)`).
 
+- **Demo desplegada:** [https://rogghtml.github.io/ProyectoM1_RoggerLongart-/](https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)
 
-El proyecto se encuentra desplegado en GitHub Pages desde la rama principal y la carpeta raíz (/ (root)).
+---
 
-Demo desplegada: [(https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)]
+## 🧠 9. Decisiones técnicas
 
+- **Generación en HSL y conversión a HEX y RGB:** Calcular los colores a partir de tono (`h`), saturación (`s`) y luminosidad (`l`) permite aplicar el ajuste de brillo de forma coherente y obtener los valores `rgb(...)` y `#RRGGBB`.
+- **Uso de `<dialog>`:** Permite abrir y cerrar el generador con `showModal()` y `close()` de forma nativa.
+- **Visibilidad dinámica sobre 10 bloques `.color`:** Alternar la visibilidad según `cantidadActual` (6, 8 o 10) mantiene la estructura estable y conserva los eventos de cada botón.
+- **Persistencia en `localStorage` (`picktals-joyas-v2`):** Guarda hasta 3 joyas sin necesidad de backend.
+- **Principios de usabilidad, UX/UI y diseño responsive:** Picktals está pensado para facilitar la lectura y navegación de la aplicación, permitiendo generar paletas de colores basándose en la empatía, el minimalismo, la legibilidad y principios heurísticos. Está configurado en modo responsivo, pasando de 2 columnas en escritorio a 1 columna en `max-width: 768px`.
 
+---
 
-**9. Decisiones técnicas:**
+## ♿ 10. Accesibilidad
 
+- Botones con `aria-label` descriptivos y `:focus-visible` visible en controles interactivos.
+- `#toast` con `role="status"` y `aria-live="polite"` para anunciar notificaciones de estado.
+- Adaptación del color del texto (`#18181b` o `#ffffff`) según la luminosidad y soporte para `@media (prefers-reduced-motion: reduce)`.
+- *(Pendiente de mejora: agregar `<label>` explícito a `#brillo` y revisar contrastes en tonos intermedios.)*
 
-Generación en HSL y conversión a HEX y RGB: Calcular los colores a partir de tono (h), saturación (s) y luminosidad (l) permite aplicar el ajuste de brillo de forma coherente y obtener los valores rgb(...) y #RRGGBB.
+---
 
-Uso de <dialog>: Permite abrir y cerrar el generador con showModal() y close() de forma nativa.
-
-Visibilidad dinámica sobre 10 bloques .color: Alternar la visibilidad según cantidadActual (6, 8 o 10) mantiene la estructura estable y conserva los eventos de cada botón.
-
-Persistencia en localStorage (picktals-joyas-v2): Guarda hasta 3 joyas sin necesidad de backend.
-
-Principios de usabilidad, UX/UI: Picktals está pensado para facilitar la lectura y navegación de la aplicación, permitiendo generar paletas de colores basánsose en la empatía, minimalismo, legibilidad y principio eurísticos. Está configurado en modo responsivo, pasando de 2 columnas en escritorio a 1 columna en max-width: 768px
-
-
-**10. Accesibilidad:**
-
-
-Botones con aria-label descriptivos y :focus-visible visible en controles interactivos.
-
-#toast con role="status" y aria-live="polite" para anunciar notificaciones de estado.
-
-Adaptación del color del texto (#18181b o #ffffff) según la luminosidad y soporte para @media (prefers-reduced-motion: reduce).
-
-(Pendiente de mejora: agregar <label> explícito a #brillo y revisar contrastes en tonos intermedios.)
-
-
-**11. Uso de IA:**
-
+## 🤖 11. Uso de IA
 
 Durante el desarrollo y la documentación de Picktals se utilizó asistencia de IA como apoyo iterativo, revisando y probando cada cambio en el navegador antes de incorporarlo:
 
-Alineación del logo en portada: Ajuste de .logo-titulo con margin-left negativo para alinear visualmente la imagen con el texto sin afectar la animación pulsoCristal ni el escalado en :hover.
+- **Alineación del logo en portada:** Ajuste de `.logo-titulo` con `margin-left` negativo para alinear visualmente la imagen con el texto sin afectar la animación `pulsoCristal` ni el escalado en `:hover`.
+- **Notificaciones `toast`:** Revisión de selectores `aria-label` y conexión de `mostrarToast(...)` al copiar, bloquear, regenerar un color y regenerar toda la paleta, manteniendo el mismo comportamiento que al guardar.
+- **Paletas de 6, 8 y 10 colores y vista mobile:** Incorporación de los botones de 8 y 10 colores, las 10 muestras en `#paleta`, el control de la cantidad activa al regenerar o guardar y la adaptación a una columna en `max-width: 768px`.
+- **Redacción de documentación:** Organización de este `README.md` según los 13 puntos y la rúbrica.
 
-Notificaciones toast: Revisión de selectores aria-label y conexión de mostrarToast(...) al copiar, bloquear, regenerar un color y regenerar toda la paleta, manteniendo el mismo comportamiento que al guardar.
+---
 
-Paletas de 6, 8 y 10 colores y vista mobile: Incorporación de los botones de 8 y 10 colores, las 10 muestras en #paleta, el control de la cantidad activa al regenerar o guardar y la adaptación a una columna en max-width: 768px.
+## 🌱 12. Mejoras futuras
 
-Redacción de documentación: Organización de este README.md según los 13 puntos y la rúbrica.
+- Mostrar en cada joya guardada un indicador con la cantidad de colores (6, 8 o 10) y ajustar el diseño de las miniaturas en paletas de 8 o 10 tonos.
+- Añadir `<label for="brillo">` explícito y auditar contrastes en todos los rangos de luminosidad.
+- Agregar exportación de paletas a formatos como CSS o JSON.
+- Incorporar botones para compartir, descargar y exportar colores o la paleta completa dentro de la ventana generadora de colores.
 
+---
+
+## ✍️ 13. Autor
+
+- **Autor:** Rogger Longart
+- **Rol:** Estudiante del Bootcamp Full Stack de SoyHenry — Noviembre 2026
+- **GitHub / Demo:** [https://rogghtml.github.io/ProyectoM1_RoggerLongart-/](https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)
 
