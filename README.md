@@ -1,4 +1,4 @@
-# Picktals
+# 🌈 Picktals
 
 Aplicación web estática e interactiva. Se trata de un MVP pensado para **Colorfly Studio**, con el fin de acelerar y estandarizar las propuestas de paletas de colores. **Picktals** está inspirada en las turmalinas sandía: estas piedras preciosas se originan en cavidades internas de rocas ígneas (como las pegmatitas), donde el magma se enfría lentamente en presencia de fluidos ricos en agua y minerales, permitiendo que los cristales crezcan con notable tamaño y claridad. Los antiguos egipcios creían que, al viajar desde el centro de la Tierra hasta la superficie, la piedra atravesaba un arcoíris y absorbía todos sus colores. Su composición química y la dinámica de los fluidos hidrotermales permiten que el cristal exprese distintos matices según su crecimiento y el ángulo desde el que se observe. Picktals acelera la exploración cromática para interfaces y productos digitales, entregando cada paleta como una joya en bruto a quienes aman recolectar sistemas de colores únicos.
 
@@ -124,6 +124,15 @@ Durante el desarrollo y la documentación de Picktals se utilizó asistencia de 
 - **Notificaciones `toast`:** Revisión de selectores `aria-label` y conexión de `mostrarToast(...)` al copiar, bloquear, regenerar un color y regenerar toda la paleta, manteniendo el mismo comportamiento que al guardar.
 - **Paletas de 6, 8 y 10 colores y vista mobile:** Incorporación de los botones de 8 y 10 colores, las 10 muestras en `#paleta`, el control de la cantidad activa al regenerar o guardar y la adaptación a una columna en `max-width: 768px`.
 - **Redacción de documentación:** Organización de este `README.md` según los 13 puntos y la rúbrica.
+
+![Gemini prompts:](img/1.png)
+
+![](img/2.png)
+
+![](img/3.png)
+
+![] (img/4.png)
+
 
 ---
 
