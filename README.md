@@ -179,7 +179,10 @@ Adicional, se realizó un entrenamiento a la IA, en puntos estratégicos que per
 ![](img/18.png)
 
 ### Para este ejercicio decidí trabajar desactivando la opción de predicción automática, ya que era necesario comprender el uso de las etiquetas y ver dentro de Visual Studio ¿cómo funcionaba? ¿para qué podía usar cada código?. De esta forma no solamente me ayudó a memorizar algunas funciones esenciales sino que tambien me motivó a navegar en primera persona el uso de los botones y la interfaz de VSC.
-Ahora puedo entender mejor ¿cómo está estructurado un archivo entregable de VSC?, ¿cómo linkearlo con GitHub?, ¿cómo hacer mejoras dentro del código?, ¿cómo atreverme a darle forma a nuevos MVPs usando herramienta de la IA, principios de usabilidad y diseño de interfaces, y lógica de programación. 
+Ahora puedo entender mejor ¿cómo está estructurado un archivo entregable de VSC?, ¿cómo linkearlo con GitHub?, ¿cómo hacer mejoras dentro del código?, ¿cómo atreverme a darle forma a nuevos MVPs usando herramienta de la IA, principios de usabilidad y diseño de interfaces, y lógica de programación.
+
+Por otro lado, como aprendizaje principal sobre GitHub:
+Aprendí a subir ajustes en la medida en que realizo modificaciones dentro de mi línea de código. Considero que es una herramienta potente que permite ir por versiones anteriores en caso de que suceda algo al proyecto en el que se trabaja. Así que de ahora en más lo tomaré en cuenta para proyectos futuros, no solo para guardar los ajustes dentro de VSC sino de subirlos y asegurarme de que el ajuste esté dentro de los commits -.-! Esto se llama: #CosasDePrincipiantesSiendoPrincipiante jaja Gracias a proyectos como estos, aprendí el valor de la iteración documentada ¡Gracias bootcamp!
 
 ---
 
@@ -189,6 +192,7 @@ Ahora puedo entender mejor ¿cómo está estructurado un archivo entregable de V
 - Añadir `<label for="brillo">` explícito y auditar contrastes en todos los rangos de luminosidad.
 - Agregar exportación de paletas a formatos como CSS o JSON.
 - Incorporar botones para compartir, descargar y exportar colores o la paleta completa dentro de la ventana generadora de colores.
+- Y como último, pero no menos importante: como estudiante de esta disciplina, crear, prototpiar, practicar, encontrar nuevas inspiraciones a lo largo del camino es clave, es súper importante para reforzar conocimientos y transformar una carrera sólida en estilo de vida diario.
 
 ---
 
@@ -198,3 +202,5 @@ Ahora puedo entender mejor ¿cómo está estructurado un archivo entregable de V
 - **Rol:** Estudiante del Bootcamp Full Stack de SoyHenry — Noviembre 2026
 - **GitHub / Demo:** [https://rogghtml.github.io/ProyectoM1_RoggerLongart-/](https://rogghtml.github.io/ProyectoM1_RoggerLongart-/)
 
+## ✍️ 13. Video:
+https://drive.google.com/drive/folders/1tPzixq_KEJjTEqiFLbTNZltcIfBpsr2f?usp=drive_link
